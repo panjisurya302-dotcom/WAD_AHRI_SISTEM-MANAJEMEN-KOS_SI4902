@@ -557,6 +557,7 @@ main {
     color: var(--status-aktif-text);
     border: 1px solid var(--status-aktif-border);
 }
+
 .status-pill.status-aktif .status-pill-dot {
     background-color: var(--status-aktif-dot);
     box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
@@ -567,6 +568,7 @@ main {
     color: var(--status-cuti-text);
     border: 1px solid var(--status-cuti-border);
 }
+
 .status-pill.status-cuti .status-pill-dot {
     background-color: var(--status-cuti-dot);
     box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
@@ -577,6 +579,7 @@ main {
     color: var(--status-nonaktif-text);
     border: 1px solid var(--status-nonaktif-border);
 }
+
 .status-pill.status-nonaktif .status-pill-dot {
     background-color: var(--status-nonaktif-dot);
 }
@@ -727,7 +730,8 @@ main {
     margin-left: 2px;
 }
 
-.form-control-custom, .form-select-custom {
+.form-control-custom,
+.form-select-custom {
     width: 100%;
     padding: 0.65rem 0.95rem;
     font-size: 0.9rem;
@@ -739,7 +743,8 @@ main {
     outline: none;
 }
 
-.form-control-custom:focus, .form-select-custom:focus {
+.form-control-custom:focus,
+.form-select-custom:focus {
     border-color: var(--brand-blue);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
