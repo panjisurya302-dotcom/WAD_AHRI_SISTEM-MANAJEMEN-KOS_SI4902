@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<<<<<<< HEAD
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -33,15 +32,23 @@
                         </div>
                         <div class="brand-title">
                             Kos<span style="color: #60a5fa;">Management</span>
-                            <span class="brand-subtitle">Sistem Pengelolaan Staf Kos</span>
+                            <span class="brand-subtitle">Sistem Pengelolaan Kos</span>
                         </div>
                     </a>
 
                     <!-- Nav Items -->
-                    <div class="d-none d-md-flex align-items-center ms-4 ps-3 border-start border-secondary border-opacity-25">
-                        <a href="{{ route('housekeepers.index') }}" class="nav-link-custom active">
+                    <div class="d-none d-md-flex align-items-center gap-2 ms-4 ps-3 border-start border-secondary border-opacity-25">
+                        <a href="{{ route('housekeepers.index') }}" class="nav-link-custom {{ request()->routeIs('housekeepers.*') ? 'active' : '' }}">
                             <i class="fa-solid fa-users-gear text-primary"></i>
-                            <span>Daftar Housekeeper</span>
+                            <span>Housekeeper</span>
+                        </a>
+                        <a href="{{ route('aset.index') }}" class="nav-link-custom {{ request()->routeIs('aset.*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-boxes-stacked text-primary"></i>
+                            <span>Kelola Aset</span>
+                        </a>
+                        <a href="{{ route('kamar.index') }}" class="nav-link-custom {{ request()->routeIs('kamar.*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-door-open text-primary"></i>
+                            <span>Kelola Kamar</span>
                         </a>
                     </div>
                 </div>
@@ -78,6 +85,12 @@
 
     <!-- Main Content Canvas -->
     <main class="py-4">
+        @if (session('success'))
+            <div class="container-xl mb-3">
+                <div class="alert alert-success">{{ session('success') }}</div>
+            </div>
+        @endif
+
         @yield('content')
     </main>
 
@@ -101,25 +114,3 @@
     @stack('scripts')
 </body>
 </html>
-=======
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@yield('title', 'Inventaris Aset Kos')</title>
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-</head>
-<body>
-
-  <h1>Inventaris Aset Kos</h1>
-  <p>
-    <a href="{{ route('aset.index') }}">Kelola Aset</a>
-  </p>
-
-  @if (session('success'))
-    <p style="color: green;">{{ session('success') }}</p>
-  @endif
-
-  @yield('content')
-
-</body>
-</html>
->>>>>>> origin/main
