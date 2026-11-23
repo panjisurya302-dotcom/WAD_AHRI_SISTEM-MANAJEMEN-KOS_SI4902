@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Penghuni;
+use App\Models\Kamar;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -11,12 +12,13 @@ class PenghuniController extends Controller
     public function index()
     {
         $penghunis = Penghuni::latest()->get();
-        return view('index', compact('penghunis'));
+        return view('penghuni.index', compact('penghunis'));
     }
 
     public function create()
     {
-        return view('penghuni.create');
+        $kamars = Kamar::all();
+        return view('penghuni.create', compact('kamars'));
     }
 
     public function store(Request $request)
@@ -26,7 +28,7 @@ class PenghuniController extends Controller
             'ktp' => ['required', 'string', 'digits:16', 'unique:penghunis,ktp'],
             'pekerjaan' => ['required', 'string', 'max:100'],
             'hp' => ['required', 'string', 'max:20'],
-            'kamar' => ['nullable', 'string', 'max:20'],
+            'kamar' => ['nullable', 'string', 'max:50'],
             'kd_nama' => ['required', 'string', 'max:150'],
             'kd_hubungan' => ['required', Rule::in(['Orang Tua', 'Saudara Kandung', 'Wali', 'Lainnya'])],
             'kd_hp' => ['required', 'string', 'max:20'],
@@ -38,7 +40,8 @@ class PenghuniController extends Controller
 
     public function edit(Penghuni $penghuni)
     {
-        return view('penghuni.edit', compact('penghuni'));
+        $kamars = Kamar::all();
+        return view('penghuni.edit', compact('penghuni', 'kamars'));
     }
 
     public function update(Request $request, Penghuni $penghuni)
@@ -48,7 +51,7 @@ class PenghuniController extends Controller
             'ktp' => ['required', 'string', 'digits:16', Rule::unique('penghunis', 'ktp')->ignore($penghuni->id)],
             'pekerjaan' => ['required', 'string', 'max:100'],
             'hp' => ['required', 'string', 'max:20'],
-            'kamar' => ['nullable', 'string', 'max:20'],
+            'kamar' => ['nullable', 'string', 'max:50'],
             'kd_nama' => ['required', 'string', 'max:150'],
             'kd_hubungan' => ['required', Rule::in(['Orang Tua', 'Saudara Kandung', 'Wali', 'Lainnya'])],
             'kd_hp' => ['required', 'string', 'max:20'],

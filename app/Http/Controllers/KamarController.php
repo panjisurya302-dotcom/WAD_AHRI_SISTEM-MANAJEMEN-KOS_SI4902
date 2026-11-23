@@ -1,40 +1,57 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Kamar;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate; 
 
 class KamarController extends Controller
 {
-    public function index() {
-        
-      //Gate::authorize('kamar.index'); 
-        
+    public function index()
+    {
         $kamars = Kamar::orderBy('id', 'desc')->get();
         return view('kamar.index', compact('kamars'));
     }
 
-    public function create() {
-       
-      //Gate::authorize('kamar.create');
-        
+    public function create()
+    {
         return view('kamar.create');
     }
 
-    public function store(Request $request) {
-        
-      //Gate::authorize('kamar.create');
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'tipe_kamar' => ['required', 'string', 'max:100'],
+            'ukuran'     => ['required', 'string', 'max:50'],
+            'harga'      => ['required', 'numeric', 'min:0'],
+            'fasilitas'  => ['required', 'string'],
+        ]);
 
-        Kamar::create($request->all());
-        return redirect()->route('kamar.index');
+        Kamar::create($validated);
+        return redirect()->route('kamar.index')->with('success', 'Data kamar berhasil ditambahkan.');
     }
 
-    public function destroy($id) {
-        
-     // Gate::authorize('kamar.delete');
+    public function edit(Kamar $kamar)
+    {
+        return view('kamar.edit', compact('kamar'));
+    }
 
-        Kamar::destroy($id);
-        return redirect()->route('kamar.index');
+    public function update(Request $request, Kamar $kamar)
+    {
+        $validated = $request->validate([
+            'tipe_kamar' => ['required', 'string', 'max:100'],
+            'ukuran'     => ['required', 'string', 'max:50'],
+            'harga'      => ['required', 'numeric', 'min:0'],
+            'fasilitas'  => ['required', 'string'],
+        ]);
+
+        $kamar->update($validated);
+        return redirect()->route('kamar.index')->with('success', 'Data kamar berhasil diperbarui.');
+    }
+
+    public function destroy(Kamar $kamar)
+    {
+        $kamar->delete();
+        return redirect()->route('kamar.index')->with('success', 'Data kamar berhasil dihapus.');
     }
 }
