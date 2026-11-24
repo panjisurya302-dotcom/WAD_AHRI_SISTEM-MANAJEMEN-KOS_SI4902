@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
 
         // Also ensure test@example.com exists
         User::firstOrCreate(
-            ['email' => 'test@example.com'],
+            ['email' => 'user@kos.com'],
             [
                 'name' => 'Test User',
                 'password' => Hash::make('password'),

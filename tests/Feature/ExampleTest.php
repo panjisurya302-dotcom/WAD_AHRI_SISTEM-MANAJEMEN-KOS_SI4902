@@ -7,12 +7,12 @@ use Tests\TestCase;
 class ExampleTest extends TestCase
 {
     /**
-     * Test root route redirects to login for guests.
+     * Test root route redirects to dashboard for authenticated, and to login for guests.
      */
     public function test_root_redirects_unauthenticated_user_to_login(): void
     {
         $response = $this->get('/');
-        $response->assertRedirect(route('housekeepers.index'));
+        $response->assertRedirect(route('dashboard'));
 
         $followed = $this->followingRedirects()->get('/');
         $followed->assertSee('Masuk ke Sistem');

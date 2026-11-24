@@ -25,6 +25,15 @@ class KosManagementTest extends TestCase
         ]);
     }
 
+    public function test_authenticated_user_can_access_dashboard(): void
+    {
+        $response = $this->actingAs($this->user)->get(route('dashboard'));
+        $response->assertStatus(200);
+        $response->assertSee('Selamat Datang');
+        $response->assertSee('Total Unit Kamar');
+        $response->assertSee('Total Penghuni');
+    }
+
     public function test_authenticated_user_can_access_housekeepers(): void
     {
         $response = $this->actingAs($this->user)->get(route('housekeepers.index'));

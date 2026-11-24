@@ -104,7 +104,7 @@
 
             <div class="d-flex align-items-center justify-content-center gap-2 mt-4 pt-3 border-top text-muted" style="font-size: 0.75rem;">
                 <i class="fa-solid fa-shield-halved text-primary"></i>
-                <span>Sesi terlindungi enkripsi standar HTTPS</span>
+               
             </div>
         </div>
     </div>

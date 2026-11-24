@@ -26,21 +26,21 @@
             <div class="d-flex align-items-center justify-content-between">
                 <!-- Brand & Logo -->
                 <div class="d-flex align-items-center">
-                    <a href="{{ route('housekeepers.index') }}" class="text-decoration-none d-flex align-items-center">
+                    <a href="{{ route('dashboard') }}" class="text-decoration-none d-flex align-items-center">
                         <div class="brand-emblem">
                             <i class="fa-solid fa-hotel"></i>
                         </div>
                         <div class="brand-title">
-                            Kos<span style="color: #60a5fa;">Management</span>
+                            Kos<span style="color: #5eead4;">Management</span>
                             <span class="brand-subtitle">Sistem Pengelolaan Kos</span>
                         </div>
                     </a>
 
                     <!-- Desktop Nav Items -->
                     <div class="d-none d-lg-flex align-items-center gap-1 ms-4 ps-3 border-start border-secondary border-opacity-25">
-                        <a href="{{ route('housekeepers.index') }}" class="nav-link-custom {{ request()->routeIs('housekeepers.*') ? 'active' : '' }}">
-                            <i class="fa-solid fa-users-gear text-primary"></i>
-                            <span>Housekeeper</span>
+                        <a href="{{ route('dashboard') }}" class="nav-link-custom {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                            <i class="fa-solid fa-gauge-high text-primary"></i>
+                            <span>Dashboard</span>
                         </a>
                         <a href="{{ route('kamar.index') }}" class="nav-link-custom {{ request()->routeIs('kamar.*') ? 'active' : '' }}">
                             <i class="fa-solid fa-door-open text-primary"></i>
@@ -53,6 +53,10 @@
                         <a href="{{ route('aset.index') }}" class="nav-link-custom {{ request()->routeIs('aset.*') ? 'active' : '' }}">
                             <i class="fa-solid fa-boxes-stacked text-primary"></i>
                             <span>Kelola Aset</span>
+                        </a>
+                        <a href="{{ route('housekeepers.index') }}" class="nav-link-custom {{ request()->routeIs('housekeepers.*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-users-gear text-primary"></i>
+                            <span>Housekeeper</span>
                         </a>
                     </div>
                 </div>
@@ -87,8 +91,8 @@
 
             <!-- Mobile Navigation Bar -->
             <div class="d-flex d-lg-none mt-2 pt-2 border-top border-secondary border-opacity-25 gap-1 overflow-x-auto pb-1">
-                <a href="{{ route('housekeepers.index') }}" class="nav-link-custom py-1 px-2 text-nowrap {{ request()->routeIs('housekeepers.*') ? 'active' : '' }}" style="font-size: 0.8rem;">
-                    <i class="fa-solid fa-users-gear text-primary"></i> Housekeeper
+                <a href="{{ route('dashboard') }}" class="nav-link-custom py-1 px-2 text-nowrap {{ request()->routeIs('dashboard') ? 'active' : '' }}" style="font-size: 0.8rem;">
+                    <i class="fa-solid fa-gauge-high text-primary"></i> Dashboard
                 </a>
                 <a href="{{ route('kamar.index') }}" class="nav-link-custom py-1 px-2 text-nowrap {{ request()->routeIs('kamar.*') ? 'active' : '' }}" style="font-size: 0.8rem;">
                     <i class="fa-solid fa-door-open text-primary"></i> Kamar
@@ -98,6 +102,9 @@
                 </a>
                 <a href="{{ route('aset.index') }}" class="nav-link-custom py-1 px-2 text-nowrap {{ request()->routeIs('aset.*') ? 'active' : '' }}" style="font-size: 0.8rem;">
                     <i class="fa-solid fa-boxes-stacked text-primary"></i> Aset
+                </a>
+                <a href="{{ route('housekeepers.index') }}" class="nav-link-custom py-1 px-2 text-nowrap {{ request()->routeIs('housekeepers.*') ? 'active' : '' }}" style="font-size: 0.8rem;">
+                    <i class="fa-solid fa-users-gear text-primary"></i> Housekeeper
                 </a>
             </div>
         </div>
