@@ -25,4 +25,12 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('kamar', KamarController::class);
     Route::resource('penghuni', PenghuniController::class);
     Route::resource('aset', AsetController::class);
+
+   
+   
+});
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/kamar', function () {
+    return \App\Models\Kamar::all();
 });
