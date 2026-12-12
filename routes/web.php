@@ -23,3 +23,8 @@ Route::middleware(['auth'])->group(function () {
         ->only(['index', 'store', 'show', 'destroy']);
     Route::resource('kamar', KamarController::class);
 });
+
+// endpoint API
+Route::get('/api/kamar', function () {
+    return \App\Models\Kamar::all();
+});
