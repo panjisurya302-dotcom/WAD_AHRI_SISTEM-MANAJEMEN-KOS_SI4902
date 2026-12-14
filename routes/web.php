@@ -34,3 +34,7 @@ Route::middleware(['auth'])->group(function () {
 Route::get('/api/kamar', function () {
     return \App\Models\Kamar::all();
 });
+
+Route::get('/api/penghuni', function () {
+    return \App\Models\Penghuni::all();
+});
